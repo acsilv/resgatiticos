@@ -1,0 +1,398 @@
+.lote-triagens {
+  container-type: inline-size;
+  margin: 16px 0;
+  background: white;
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  box-shadow: 0 2px 5px #21373205;
+}
+.lote-barra {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: "total escolha acao ajuda";
+  gap: 16px;
+  align-items: center;
+  padding: 15px 18px;
+}
+.lote-contagem,
+.lote-contagem strong,
+.lote-link,
+.lote-escolhas,
+.lote-acoes,
+.lote-escolhas button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.lote-contagem {
+  grid-area: total;
+  justify-self: start;
+  font-size: 14px;
+  gap: 12px;
+}
+.lote-contagem strong span {
+  background: #e1f2ec;
+  color: #145952;
+  padding: 5px 9px;
+  min-width: 29px;
+  border-radius: 9px;
+  text-align: center;
+}
+.lote-link,
+.lote-escolhas button {
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #22635f;
+  border-radius: 9px;
+  min-height: 38px;
+  padding: 0 4px;
+  gap: 6px;
+}
+.lote-link:hover {
+  text-decoration: underline;
+}
+.lote-ajuda {
+  grid-area: ajuda;
+  justify-self: end;
+  color: #526763;
+}
+.lote-ajuda[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.lote-escolhas {
+  grid-area: escolha;
+  justify-content: flex-start;
+}
+.lote-escolhas button,
+:is(.lote-acoes, .dialogo-lote) .outline-btn {
+  border: 1px solid #d4e3dd;
+  background: white;
+  color: #285855;
+  padding: 8px 12px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.lote-escolhas button span {
+  font-size: 12px;
+  color: #345d56;
+  background: #edf4f1;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.lote-acoes {
+  grid-area: acao;
+  gap: 10px;
+  justify-content: flex-end;
+}
+:is(.lote-acoes, .dialogo-lote) .primary-btn {
+  box-shadow: none;
+  font-size: 13px;
+}
+:is(.lote-triagens, .dialogo-lote) button:disabled {
+  cursor: not-allowed;
+  opacity: 0.53;
+}
+:is(.lote-escolhas, .lote-acoes, .dialogo-lote)
+  button:not(.primary-btn):enabled:hover {
+  background: #eff8f4;
+  border-color: #99c9bd;
+}
+.lote-aviso,
+#regras-triagens:not([hidden]) {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #e4ebe7;
+  padding: 13px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #35554f;
+  background: #f6faf8;
+}
+.lote-aviso {
+  background: #fff9ea;
+  color: #775016;
+}
+.lote-triagens > :last-child,
+.lote-aviso:has(+ [hidden]) {
+  border-radius: 0 0 16px 16px;
+}
+#regras-triagens p {
+  display: flex;
+  gap: 9px;
+  margin: 0;
+  flex: 1;
+}
+#regras-triagens svg,
+.lote-aviso svg {
+  flex: none;
+  margin-top: 2px;
+}
+#regras-triagens svg {
+  color: var(--acao);
+}
+.lote-marca input,
+.lote-confirmar input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--acao);
+  cursor: pointer;
+  margin: 0;
+  flex: none;
+}
+.lote-marca input:disabled {
+  cursor: not-allowed;
+}
+@container (max-width: 1240px) {
+  .lote-barra {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "total ajuda" "escolha acao";
+    gap: 10px;
+  }
+}
+@container (max-width: 840px) {
+  .lote-barra {
+    grid-template-areas: "total ajuda" "escolha escolha";
+    padding: 12px;
+  }
+  .lote-barra:has(.lote-acoes) {
+    grid-template-areas: "total ajuda" "escolha escolha" "acao acao";
+  }
+  .lote-escolhas button,
+  .lote-acoes button {
+    flex: 1;
+  }
+  #regras-triagens:not([hidden]) {
+    flex-direction: column;
+  }
+}
+@container (max-width: 545px) {
+  .lote-escolhas,
+  .lote-acoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .lote-escolhas button:first-child:nth-last-child(3),
+  .lote-acoes button:only-child {
+    grid-column: 1/-1;
+  }
+  .lote-escolhas button,
+  .lote-acoes button {
+    font-size: 12px;
+    gap: 5px;
+    padding: 8px 4px;
+    min-height: 42px;
+    white-space: normal;
+  }
+  .lote-contagem {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .lote-link {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .lote-ajuda svg:first-child {
+    display: none;
+  }
+}
+@container (max-width: 355px) {
+  .lote-ajuda {
+    font-size: 0;
+    gap: 0;
+    min-width: 38px;
+  }
+  .lote-ajuda svg:first-child {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+}
+.modal.dialogo-lote {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  width: min(550px, calc(100% - 24px));
+  background: white;
+  border-radius: 20px;
+  --recuo: 24px;
+}
+.dialogo-lote .modal-head {
+  flex: none;
+  background: #f2f8f5;
+  border-color: #dfece5;
+  padding: 21px 62px 21px var(--recuo);
+  color: #183e39;
+}
+.dialogo-lote .modal-head > span {
+  background: #dcefe7;
+  color: #186553;
+  border-radius: 13px;
+  width: 45px;
+  height: 45px;
+}
+.dialogo-lote .modal-head p {
+  font-size: 13px;
+  color: #526964;
+}
+.dialogo-lote .modal-close {
+  border: 1px solid #d8e6e0;
+  color: #355b54;
+  background: white;
+}
+.dialogo-lote .lote-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: var(--recuo);
+  overflow: auto;
+  min-height: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #344d49;
+}
+.lote-detalhes > * {
+  flex: none;
+}
+.lote-explicacao {
+  margin: 0;
+}
+.lote-resumo {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 13px;
+  border: 1px solid #e0e8e4;
+  max-height: clamp(100px, 26dvh, 215px);
+  overflow: auto;
+}
+.lote-resumo li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 12px 14px;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.lote-resumo li + li {
+  border-top: 1px solid #e8efeb;
+}
+.lote-resumo li span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e4f2ed;
+  color: #236356;
+  font-weight: 700;
+}
+.lote-resumo strong {
+  color: #203934;
+}
+.lote-resumo small {
+  background: #f6f3eb;
+  color: #665938;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+.lote-nota,
+.lote-confirmar {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.lote-nota {
+  color: #42655d;
+  font-size: 13px;
+}
+.lote-nota svg {
+  color: var(--acao);
+  flex: none;
+}
+.lote-confirmar {
+  cursor: pointer;
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  padding: 13px;
+  font-weight: 600;
+  background: #fafbf9;
+}
+.lote-confirmar:has(:checked) {
+  border-color: #83bdb0;
+  background: #edf8f3;
+  color: #175d51;
+}
+.lote-detalhes fieldset {
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  margin: 0;
+}
+.lote-detalhes legend {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.lote-detalhes .field {
+  min-width: 0;
+  gap: 5px;
+  color: #36534b;
+}
+.lote-detalhes [role="alert"] {
+  color: #973f28;
+  margin: 0;
+}
+.dialogo-lote .modal-footer {
+  flex: none;
+  margin: 0;
+  gap: 10px;
+  padding: 16px var(--recuo);
+  border-top: 1px solid #e6e7e0;
+  background: #fbfaf6;
+}
+@media (max-width: 540px) {
+  .modal.dialogo-lote {
+    --recuo: 16px;
+  }
+  .dialogo-lote .modal-head {
+    padding-block: 16px;
+  }
+  .dialogo-lote .modal-head h2 {
+    font-size: 17px;
+  }
+  .dialogo-lote .modal-close {
+    right: 12px;
+    top: 14px;
+  }
+  .dialogo-lote .lote-detalhes {
+    gap: 13px;
+  }
+  .lote-resumo li {
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+    padding: 10px;
+  }
+  .lote-resumo li span {
+    grid-row: span 2;
+  }
+  .lote-resumo small {
+    justify-self: start;
+    padding: 0;
+    background: none;
+  }
+  .dialogo-lote .modal-footer button {
+    flex: 1;
+    min-height: 42px;
+    padding: 8px;
+    white-space: normal;
+  }
+}

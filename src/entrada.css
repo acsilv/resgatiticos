@@ -1,0 +1,93 @@
+.tela-entrada {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  background: radial-gradient(circle at 9% 88%, #dbd1f3 0, transparent 32%), #eeeaf5;
+}
+.entrada-layout {
+  width: min(1180px, 100%);
+  min-height: min(720px, calc(100dvh - 64px));
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  overflow: hidden;
+  border: 1px solid #ddd4e9;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 28px 90px #47396320;
+}
+.entrada-apresentacao {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(30px, 4vw, 52px);
+  color: #fff;
+  background: radial-gradient(circle at 82% 21%, #8272b3 0, transparent 39%), linear-gradient(150deg, #554477 0%, #3c335c 100%);
+}
+.entrada-apresentacao::before,
+.entrada-apresentacao::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #ffffff1f;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.entrada-apresentacao::before { width: 460px; height: 460px; right: -250px; top: 14%; }
+.entrada-apresentacao::after { width: 320px; height: 320px; left: -180px; bottom: -160px; }
+.entrada-marca,
+.entrada-marca-movel { display: flex; align-items: center; gap: 12px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -.05em; }
+.entrada-marca img,
+.entrada-marca-movel img { object-fit: contain; flex: none; }
+.entrada-apresentacao-centro { width: min(390px, 100%); margin: auto 0; padding: 28px 0; }
+.entrada-ilustracao { position: relative; width: 200px; height: 176px; margin: 0 0 24px; display: grid; place-items: center; }
+.entrada-ilustracao-anel { width: 150px; height: 150px; display: grid; place-items: center; color: #f5e8da; border: 1px solid #fff5; border-radius: 42px; rotate: -12deg; background: #ffffff17; box-shadow: 0 20px 60px #2b244844; }
+.entrada-ilustracao-anel svg { rotate: 12deg; }
+.entrada-ilustracao-coracao { position: absolute; right: 0; bottom: 0; width: 56px; height: 56px; display: grid; place-items: center; color: #4e396f; background: #f8ebdb; border: 5px solid #4c3c70; border-radius: 18px; rotate: 10deg; }
+.entrada-sobretitulo { display: block; margin-bottom: 13px; color: #e2d6f6; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+.entrada-apresentacao h1 { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(31px, 3vw, 42px); line-height: 1.16; letter-spacing: -.065em; text-wrap: balance; }
+.entrada-apresentacao-centro p { max-width: 350px; margin: 18px 0 0; color: #e1dced; font-size: 16px; line-height: 1.65; }
+.entrada-apresentacao-rodape { display: flex; align-items: center; gap: 9px; color: #ddd5ed; font-size: 13px; }
+.entrada-acesso { min-width: 0; display: flex; align-items: center; justify-content: center; padding: clamp(30px, 5vw, 72px); }
+.entrada-marca-movel { display: none; }
+.entrada-conteudo { width: min(420px, 100%); }
+.entrada-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; color: #604c92; background: #f1ecfa; border-radius: 9px; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+.entrada-conteudo h2 { margin: 24px 0 10px; color: #30273e; font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(27px, 2.5vw, 34px); line-height: 1.2; letter-spacing: -.055em; }
+.entrada-descricao { margin: 0 0 32px; color: #746c81; font-size: 15px; line-height: 1.6; }
+.entrada-formulario { display: grid; gap: 0; }
+.entrada-formulario label { display: block; margin: 0 0 9px; color: #383044; font-size: 14px; font-weight: 700; }
+.entrada-campo { height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 15px; margin-bottom: 21px; border: 1.5px solid #dfd9e9; border-radius: 12px; background: #fff; color: #837990; transition: border-color .2s, box-shadow .2s; }
+.entrada-campo:focus-within { border-color: #7259ad; box-shadow: 0 0 0 4px #7259ad1b; }
+.entrada-campo input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: #30273e; font-size: 15px; }
+.entrada-campo input::placeholder { color: #a9a1b2; }
+.entrada-ver-senha { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border: 0; border-radius: 9px; color: #6e6382; background: transparent; }
+.entrada-ver-senha:hover { background: #f0ecf6; }
+.entrada-mensagem { margin: -2px 0 17px; padding: 11px 13px; border-radius: 10px; font-size: 13px; line-height: 1.45; }
+.entrada-erro { color: #8c3939; background: #fff1ef; border: 1px solid #f5d4cf; }
+.entrada-sucesso { color: #23684e; background: #ecf8f2; border: 1px solid #c9eadb; }
+.entrada-enviar { width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; padding: 12px 18px; border: 0; border-radius: 12px; color: #fff; background: #634aa2; box-shadow: 0 9px 18px #634aa22b; font-weight: 800; font-size: 15px; transition: background .2s, transform .2s, box-shadow .2s; }
+.entrada-enviar:not(:disabled):hover { background: #523987; transform: translateY(-2px); box-shadow: 0 12px 22px #634aa23d; }
+.entrada-alternar { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 5px; margin: 23px 0 0; color: #746c81; font-size: 14px; }
+.entrada-alternar button { border: 0; padding: 4px; color: #5f439c; background: transparent; font-weight: 800; }
+.entrada-alternar button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.entrada-nota { display: flex; align-items: flex-start; gap: 8px; margin: 48px 0 0; color: #8a8393; font-size: 12px; line-height: 1.45; }
+.entrada-nota svg { flex: none; }
+@media (max-width: 900px) {
+  .tela-entrada { padding: 0; background: #fff; }
+  .entrada-layout { min-height: 100vh; min-height: 100dvh; display: block; border: 0; border-radius: 0; box-shadow: none; }
+  .entrada-apresentacao { display: none; }
+  .entrada-acesso { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: stretch; padding: 32px clamp(22px, 7vw, 64px); }
+  .entrada-marca-movel { display: flex; width: min(420px, 100%); margin: 0 auto 48px; color: #332a44; }
+  .entrada-conteudo { margin: 0 auto; }
+}
+@media (max-width: 520px) {
+  .entrada-acesso { justify-content: flex-start; padding: 28px 22px 36px; }
+  .entrada-marca-movel { margin-bottom: 50px; font-size: 20px; }
+  .entrada-conteudo h2 { margin-top: 20px; font-size: 28px; }
+  .entrada-descricao { margin-bottom: 29px; }
+  .entrada-nota { margin-top: 35px; }
+}

@@ -1,0 +1,40 @@
+.ficha-oficial .form-grid {align-items:start;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ficha-oficial .form-grid>.field {min-width:0;align-content:start;gap:7px;color:#365052;line-height:17px}
+.ficha-oficial .field :is(select,textarea,input:not([type=checkbox]),details),.ajuste-card .field input {
+  border:1px solid #d6dfda;border-radius:10px;min-height:44px;color:#21393b;background:#fff;font-size:13px
+}
+.ficha-oficial .field :is(select,textarea,input:not([type=checkbox])) {height:44px;padding:11px;line-height:20px}
+.ficha-oficial .animal-opcoes summary {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;list-style:none;padding:9px 12px}
+.ficha-oficial summary::-webkit-details-marker {display:none}
+.ficha-oficial .animal-opcoes summary:after {content:"";width:6px;height:6px;border:solid #376661;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);flex:none;margin:0 2px 4px}
+.ficha-oficial details[open] summary:after {transform:rotate(225deg);margin:4px 2px 0}
+.ficha-oficial details:not([open]) .animal-opcoes-resumo {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ficha-oficial .field :is(details,select,textarea,input):focus-within,.ajuste-card input:focus {border-color:#258078;box-shadow:0 0 0 3px #e3f4ef}
+.ficha-oficial .field:last-child:nth-child(odd) {grid-column:1/-1}
+.aba-animal,.ajuste-card header,.origem-card,.acoes-card {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aba-animal,.ajuste-card header {color:#155c56;font-size:15px}
+.ficha-oficial section+.aba-animal {margin-top:24px}
+.aba-animal small {display:block;margin-top:3px;font-size:11px;color:#546764}
+.ficha-oficial .dica-animal {font-size:12px;color:#526b68;margin:10px 0 17px}
+.ajuste-card {margin:0 28px 26px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:15px;background:#f5f9f6;border:1px solid #dbe8e1;border-radius:16px}
+.ajuste-card header span {margin-left:auto;background:#dfefe9;color:#175f55;font-weight:700;font-size:11px;padding:5px 9px;border-radius:20px}
+.origem-card {font-size:12px;color:#506762;border-bottom:1px solid #dae6df;padding-bottom:13px;gap:6px}
+.origem-card strong {margin-left:auto;overflow-wrap:anywhere;color:#284541}
+.acoes-card {justify-content:space-between}
+.acoes-card .outline-btn[data-remover=true] {background:white;border-color:#eed4c9;color:#984126}
+.fundo-card {position:fixed;inset:0;background:#132c32a6;z-index:2000}
+.confirmar-card {position:fixed;z-index:2001;top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,92vw);max-height:90dvh;overflow:auto;border-radius:20px;padding:24px;background:white;color:#243f3e;box-shadow:0 20px 70px #11292550;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.confirmar-card>span {display:grid;place-items:center;width:44px;height:44px;background:#e2f3ed;color:#106c61;border-radius:14px}
+.confirmar-card>span[data-remover=true] {background:#fff0e5;color:#a33e22}
+.confirmar-card h2 {font-size:19px;margin:14px 0 6px}
+.confirmar-card p {margin:10px 0}
+.confirmar-card small {display:block;background:#faf7ef;color:#72552f;padding:10px 12px;border-radius:10px}
+.confirmar-card .acoes-card {justify-content:flex-end;margin-top:20px}
+.confirmar-card .primary-btn[data-remover=true] {background:#a33e22;color:white}
+@media(max-width:560px){
+  .ficha-oficial .form-grid {grid-template-columns:minmax(0,1fr)}
+  .ajuste-card {margin:0 14px 18px;padding:14px}
+  .origem-card strong {width:100%}
+  .acoes-card button {flex:1 1 auto}
+  .confirmar-card {padding:18px}
+}

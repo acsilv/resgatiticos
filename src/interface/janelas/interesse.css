@@ -1,0 +1,19 @@
+.interesse-animal {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  margin:18px 0;
+  background:#eef7f4;
+  border:1px solid #cee4dc;
+  border-radius:16px;
+  padding:16px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.interesse-animal small {color:#41605e;line-height:1.5}
+.interesse-acoes {display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.interesse-ficha {display:grid;gap:6px;padding:12px;text-align:left;background:white;border:1px solid #c6dfd8;border-radius:12px}
+.interesse-ficha span {font-size:13px;color:#456360}
+button.interesse-ficha span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+button.interesse-ficha {grid-template-columns:minmax(0,1fr);cursor:pointer}
+button.interesse-ficha:hover,button.interesse-ficha:focus-visible {border-color:#167277}

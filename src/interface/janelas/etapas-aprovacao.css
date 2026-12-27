@@ -1,0 +1,19 @@
+.aprovacao-destaque {
+  display:flex;align-items:center;gap:9px;padding:14px 16px;
+  border-radius:12px;background:#e2f4eb;color:#11604b;font-weight:700;
+}
+.etapas-aprovacao {margin:14px 0;display:grid;gap:10px}
+.etapas-aprovacao>button {justify-self:end}
+.etapas-aprovacao section {background:#f4f8f5;border:1px solid #d9e7df;padding:16px;border-radius:14px;display:grid;gap:12px}
+.etapas-aprovacao section>div,.etapas-aprovacao footer {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.etapas-aprovacao footer {border-top:1px solid #d9e7df;padding-top:12px}
+.etapas-aprovacao small {flex:1 1 190px;color:#405c54;line-height:1.5}
+.etapas-aprovacao section button {font-size:13px;min-height:40px}
+.etapas-aprovacao section>div button:last-child {color:#973e33}
+.etapas-aprovacao section button[aria-pressed=true] {background:#d6ede7;border-color:#137268;color:#0c544d}
+.screening-form .screening-actions {flex-wrap:wrap;gap:9px}
+.screening-form .screening-actions .primary-btn {padding:11px 18px;font-size:14px}
+@media(max-width:550px){
+  .etapas-aprovacao button {width:100%}
+  .screening-form .screening-actions button {flex:1 1 40%}
+}

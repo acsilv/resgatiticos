@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS termos_adocao (
+  id TEXT PRIMARY KEY, ponte TEXT NOT NULL, formulario TEXT NOT NULL,
+  pago TEXT NOT NULL CHECK(pago IN ('Sim','Não')), autor TEXT NOT NULL,
+  estado TEXT NOT NULL DEFAULT 'pendente', criado TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS termos_partes (
+  termo TEXT NOT NULL, ordem INTEGER NOT NULL, base64 TEXT NOT NULL,
+  PRIMARY KEY(termo,ordem)
+);

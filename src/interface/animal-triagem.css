@@ -1,0 +1,56 @@
+.table-pet .animal-triagem {
+  display: block;
+  max-width: clamp(120px, 13vw, 195px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.animal-triagem:is(:hover, :focus-visible) {
+  color: var(--acao);
+  text-decoration: underline;
+}
+.modal-form.animal-triagem-completo {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.triagem-animais-celula {
+  vertical-align: middle;
+}
+.triagem-animais {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.triagem-animais-lista {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.triagem-animais .table-pet {
+  margin: 0;
+}
+.triagem-animais-mais {
+  flex: 0 0 auto;
+  min-width: 32px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--linha, #d9ded9);
+  border-radius: 9px;
+  background: #e6f1ed;
+  color: #17636a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.triagem-animais-mais:hover,
+.triagem-animais-mais:focus-visible {
+  background: #d3e8e1;
+}

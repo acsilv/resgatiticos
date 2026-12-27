@@ -1,0 +1,40 @@
+.seletor-adocao {padding:18px;font-size:14px;color:#193c39}
+.seletor-adocao > button {display:inline-flex;gap:9px;align-items:center}
+.seletor-adocao [role=alert] {display:block;margin-top:10px}
+.ad-titulo,.ad-paginas,.ad-resumo header,.ad-marcados>div,.ad-busca,.ad-lista label {
+  display:flex;align-items:center;gap:12px;
+}
+.ad-titulo>svg {box-sizing:content-box;padding:11px;border-radius:14px;background:#e2f2ec;color:#126b61;flex:none}
+.ad-titulo h3 {font-size:17px;margin:0 0 4px}
+.ad-titulo p,.ad-resumo p,.ad-lista p {margin:0;color:#506a69;line-height:1.5;font-size:13px}
+.ad-colunas {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:22px;margin-top:18px}
+.ad-busca {border:1px solid #bfd5cf;border-radius:11px;padding:0 12px;color:#387c73;gap:9px}
+.ad-busca:focus-within {border-color:#19776d;box-shadow:0 0 0 3px #19776d15}
+.ad-busca input[type=search] {flex:1;min-width:0;height:42px;background:transparent;border:0;outline:none;box-shadow:none;padding:0;font-size:14px}
+.ad-lista {margin:10px 0;display:grid;gap:3px}
+.ad-lista label {padding:10px;cursor:pointer;min-height:44px;border-radius:9px;font-size:13px}
+.ad-lista label:hover {background:#f8f7f1}
+.ad-lista label:has(:checked) {background:#e3f3ed;color:#095e54}
+.ad-lista label:has(:disabled) {opacity:.6;cursor:default}
+.ad-lista input {width:17px;height:17px;accent-color:#126d64;flex:none}
+.ad-lista strong,.ad-marcados span {overflow-wrap:anywhere}
+.ad-lista small,.ad-resumo b {margin-left:auto;background:#f2f3ef;color:#45615e;padding:4px 8px;border-radius:7px;white-space:nowrap;font-size:12px}
+.ad-paginas {font-size:12px;color:#506a69;gap:9px}
+.ad-paginas span {margin-right:auto}
+.ad-paginas button,.ad-marcados button {display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;border:1px solid #d4e3dd;background:white;color:#17675e}
+.ad-resumo {display:flex;flex-direction:column;gap:14px;background:#f2f8f5;border:1px solid #dcebe3;border-radius:14px;padding:16px}
+.ad-resumo b {background:#d9eee6;color:#125d51}
+.ad-marcados {max-height:205px;overflow:auto}
+.ad-marcados>div {justify-content:space-between;padding:8px 0;border-bottom:1px solid #dbe9e2}
+.ad-marcados small {display:block;color:#506a69;margin-top:3px}
+.ad-resumo .lote-acoes {margin-top:auto;padding-top:14px;border-top:1px solid #dbe9e2;flex-wrap:wrap}
+@container (max-width:760px) {
+  .seletor-adocao {padding:12px}
+  .ad-colunas {grid-template-columns:minmax(0,1fr);gap:12px}
+  .ad-titulo {align-items:flex-start}
+  .ad-lista label {padding:7px 4px;gap:8px}
+  .ad-resumo {padding:12px;gap:10px}
+  .ad-resumo .lote-acoes {display:flex;flex-wrap:wrap}
+  .ad-resumo .lote-acoes button {flex:1 0 auto;padding:8px}
+  .ad-busca input[type=search] {font-size:16px}
+}

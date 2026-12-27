@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import {build} from "esbuild";
+const bundle=await build({entryPoints:["src/dominio/triagemLote.ts"],write:false,format:"esm",bundle:true});
+const {aplicarArquivos}=await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].contents).toString("base64"));
+const applications=["nova","triagem","rejeitada","aprovada","nova"].map((status,i)=>({status,id:String(i),codigo:"FORM-"+i}));
+aplicarArquivos({applications,adoptions:[{applicationId:"1",status:"concluida",adoptedAt:"2026-01-02",petId:"g"}]}, new Set(["FORM-0","FORM-1","FORM-2","FORM-3"]));
+assert.deepEqual(applications.map(a=>a.status),["arquivada","adotada","rejeitada","aprovada","nova"]);
+assert.equal(applications[1].petId,"g");
+let writes=[], formula=false;
+const ctx={LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},Sheets:{Spreadsheets:{
+  Values:{batchGet:(_,q)=>({valueRanges:q.ranges.map(()=>({values:[[formula?"=A1":""]] }))})},
+  batchUpdate:({requests})=>writes.push(requests)
+}}};
+vm.runInNewContext(fs.readFileSync("integracoes/google/PonteOficial.gs","utf8"),ctx);
+const T="TRIAGENS",P="PÓS-ADOÇÃO",G="GATOS DISPONÍVEIS",D="CÃES";
+const p={ids:new Map([[T,1],[P,2],[G,3],[D,4]]),dimensoes:new Map([[P,{rowCount:100}]])};
+const pos=["N° FORMULÁRIO","NOME ANIMAL","","IDADE ADOÇÃO","DATA ADOÇÃO","NOME TUTOR","CONTATO TUTOR"];
+pos[21]="ISENÇÃO DE TAXA?";
+const abas={[P]:[pos],[T]:[["N° FORMS","","","","","","","STATUS","","OBS"],["123","","Maria","","111","","","NOVO LEAD","","preservar"],["124","","Ana"]],
+[G]:[["GATO","DISPONIBILIDADE"],["Lua","IMEDIATO"],["ADOTADOS"]],[D]:[["","NOME/PORTE","DISPONIBILIDADE"],["","Sol","IMEDIATO"],["ADOTADOS"]]};
+ctx.lerOficial_=()=>({revisao:"v",abas});
+const item={n:123,tri:2,aba:G,linha:2,data:"2026-12-01",isencao:"Sim",nota:"teste"};
+const lote=[item,{...item,n:124,tri:3,aba:D}];
+const executar=(itens,sim=false,revision="v")=>ctx.adotar_(p,{revision,itens},sim);
+assert.equal(executar(lote,true).total,2);
+assert.throws(()=>executar(lote,false,"velha"));
+assert.throws(()=>executar([item,item]));
+formula=true;assert.throws(()=>executar(lote));formula=false;
+abas[P].push(["123"]);assert.throws(()=>executar(lote));abas[P].pop();
+assert.equal(writes.length,0);
+executar(lote);assert.equal(writes.length,1);
+const valores=writes[0].filter(r=>r.updateCells).map(r=>r.updateCells.rows[0].values[0].userEnteredValue.stringValue);
+for(const x of ["FINALIZADO","ADOTADO","Lua","Sol","01/12/2026","preservar\nteste"])assert.ok(valores.includes(x));
+const visibilidade = lote => JSON.parse(JSON.stringify(lote.filter(r=>r.updateDimensionProperties).map(r=>r.updateDimensionProperties)));
+const esperado = (startIndex,endIndex,hiddenByUser)=>({range:{sheetId:1,dimension:"ROWS",startIndex,endIndex},properties:{hiddenByUser},fields:"hiddenByUser"});
+assert.deepEqual(visibilidade(writes[0]),[esperado(1,3,true)]);
+executar([item,{...lote[1],n:item.n,tri:item.tri,nota:""}]);
+const conjunta=writes.pop();
+const textos=conjunta.filter(r=>r.updateCells).map(r=>r.updateCells.rows[0].values[0].userEnteredValue.stringValue);
+assert.equal(textos.filter(x=>x==="FINALIZADO").length,1);
+assert.equal(textos.filter(x=>x==="ADOTADO").length,2);
+assert.equal(textos.filter(x=>x==="123").length,2);
+assert.deepEqual(visibilidade(conjunta),[esperado(1,2,true)]);
+const original = JSON.stringify(abas);
+let metadados=[];
+ctx.Sheets.Spreadsheets.get=(_,q)=>q.ranges
+  ? {sheets:[{properties:{sheetId:1},data:[{rowMetadata:[{},{},{hiddenByUser:true}]}]}]}
+  : {developerMetadata:metadados};
+ctx.lerOficial_=()=>({revisao:"v",abas,marcas:ctx.arquivos_("teste")});
+const arquivar=(itens,ocultar=true,revision="v",simular=false)=>ctx.arquivar_(p,{revision,itens},ocultar,simular);
+arquivar(lote,true,"v",true);
+assert.throws(()=>arquivar(lote,true,"outra"));
+assert.throws(()=>arquivar([{...item,tri:3}]));
+assert.throws(()=>arquivar([item,item]));
+abas[T].push(["123"]);assert.throws(()=>arquivar([item]));abas[T].pop();
+assert.equal(writes.length,1);
+arquivar(lote);
+assert.deepEqual(visibilidade(writes[1]),[esperado(1,2,true)]);
+metadados=writes[1].filter(r=>r.createDeveloperMetadata).map((r,i)=>({...r.createDeveloperMetadata.developerMetadata,metadataId:i+1}));
+assert.deepEqual(Array.from(metadados,m=>m.metadataValue),["123:0","124:1"]);
+assert.throws(()=>arquivar(lote));
+arquivar(lote,false);
+assert.deepEqual(visibilidade(writes[2]),[esperado(1,2,false)]);
+assert.equal(writes[2].filter(r=>r.deleteDeveloperMetadata).length,2);
+assert.ok(writes.slice(1).flat().every(r=>r.updateDimensionProperties || r.createDeveloperMetadata || r.deleteDeveloperMetadata));
+metadados=[];
+arquivar(lote,false);
+assert.equal(writes.length,3);
+assert.equal(JSON.stringify(abas),original);
+const muitos=Array.from({length:663},(_,i)=>({n:1000+i,tri:i+2}));
+abas[T]=[abas[T][0],...muitos.map(x=>[String(x.n)])];
+arquivar(muitos);
+assert.deepEqual(visibilidade(writes[3]),[esperado(1,2,true),esperado(3,664,true)]);
+console.log("OK • simulação, adoções, arquivamento, restauração, duplicatas, linhas ocultas, legado e lote de 663");
